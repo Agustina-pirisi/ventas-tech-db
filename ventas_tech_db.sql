@@ -28,6 +28,7 @@ CREATE TABLE clientes (
     fecha_registro DATE NOT NULL
 );
 GO
+ALTER TABLE clientes ADD region VARCHAR(100) NULL;
 
 CREATE TABLE productos (
     id_producto INT PRIMARY KEY,
@@ -67,6 +68,10 @@ INSERT INTO categorias (id_categoria, nombre_categoria, descripcion) VALUES
   (3, 'Ana Gómez',    'ana@mail.com',    'Rosario',      '2024-02-01'),
   (4, 'Pedro Sanz',   'pedro@mail.com',  'Mendoza',      '2024-02-15'),
   (5, 'Laura Torres', 'laura@mail.com',  'Tucumán',      '2024-03-01');
+ 
+UPDATE clientes SET region = 'Norte' WHERE id_cliente = 5;
+UPDATE clientes SET region = 'Sur' WHERE id_cliente = 4;
+UPDATE clientes SET region = 'Centro' WHERE id_cliente = 3;
 
   INSERT INTO productos (id_producto, nombre_producto, id_categoria, precio, stock, activo) VALUES
   (1, 'Laptop Pro 15',      1, 1200.00, 15, 1),
