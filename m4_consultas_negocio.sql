@@ -27,11 +27,11 @@ GO
 -- Top 5 de id_producto por total facturado, unidades vendidas y total generado.
 -- =====================================================================
 SELECT TOP 5
-    id_producto,
-    SUM(cantidad) AS unidades_vendidas,
-    SUM(total_venta) AS total_facturado
-FROM ventas
-GROUP BY id_producto
+    v.id_producto,
+    SUM(v.cantidad) AS unidades_vendidas,
+    SUM(v.cantidad * v.precio_unitario) AS total_facturado
+FROM dbo.ventas AS v
+GROUP BY v.id_producto
 ORDER BY total_facturado DESC;
 GO
 
